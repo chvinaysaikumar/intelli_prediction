@@ -1,0 +1,20 @@
+node_modules/
+.idea/
+*.class
+out/
+target/
+*.log
+*.iml
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+# GCP and other secrets
+**/src/main/resources/*.json
+!**/src/main/resources/application.json
+*.p12
+*.pem
+*.jks
+# Specific secret file
+citric-glow-468817-n3-05969716e5ee.json

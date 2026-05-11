@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: intellipredict-backend
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:intellipredict}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:vinay143}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  ml-service:
+    url: ${ML_SERVICE_URL:http://localhost:8000}
+    timeout: 30000
+
+  vertex-ai:
+    project-id: citric-glow-468817-n3
+    location: us-central1
+    endpoint-id: 5124914956529041408
+    credentials-path: backend/src/main/resources/citric-glow-468817-n3-05969716e5ee.json
+
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+logging:
+  level:
+    com.intellipredict: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
